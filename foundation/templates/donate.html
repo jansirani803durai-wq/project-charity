@@ -1,0 +1,256 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Donate - HopeHands Foundation</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:#111;background:#fff;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+.navbar{min-height:92px;display:flex;align-items:center;gap:34px;padding:16px 54px;background:#fff;border-bottom:1px solid #e8e8e8;box-shadow:0 2px 7px #0001;position:sticky;top:0;z-index:999}
+.brand{font-size:22px;font-weight:900;margin-right:auto;display:flex;gap:14px;align-items:center}.brand-logo{width:14px;height:14px;object-fit:contain;display:inline-block;flex:0 0 14px}
+.nav{display:flex;gap:42px;align-items:center}
+.nav a{font-size:31px;position:relative;transition:.35s}
+.nav a:hover,.nav a.active{color:#1f58c7}
+.nav a:after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:3px;background:#1f58c7;transition:.35s}
+.nav a:hover:after,.nav a.active:after{width:100%}
+
+.donate-now,.submit,.amount-btn{cursor:pointer;transition:.35s}
+.donate-now{background:#1f4fb0;color:white;border-radius:8px;padding:12px 28px;font-size:26px;font-weight:900;box-shadow:0 0 0 8px #dbeaff}
+.donate-now:hover,.submit:hover,.amount-btn:hover{background:#73b7ff!important;color:#063b86!important;transform:translateY(-4px);box-shadow:0 12px 26px #73b7ff70}
+
+.donate-wrap{padding:80px 38px 70px}
+.title{text-align:left;font-size:42px;margin:0 0 35px;font-weight:900}
+.intro{text-align:left;font-size:28px;max-width:1500px;margin:0 0 45px}
+
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;max-width:1500px;margin:0}
+.section-title,.amount-title{font-size:34px;margin:35px 0 25px 24px;font-weight:900}
+
+.input,.select,.custom-input{
+    width:780px;
+    height:66px;
+    border:1px solid #d5d9e1;
+    border-radius:8px;
+    background:#fff;
+    padding:0 24px;
+    margin:0 0 30px 24px;
+    font-size:22px;
+    box-shadow:0 4px 10px rgba(0,0,0,.18);
+    transition:.3s;
+}
+
+.input:focus,.select:focus,.custom-input:focus{outline:3px solid #cfe9ff;border-color:#1f58c7;background:#fff}
+
+.amounts{display:grid;grid-template-columns:110px 110px;gap:28px 18px;margin-left:24px;margin-bottom:35px}
+
+.amount-btn{
+    width:110px;
+    height:58px;
+    border:0;
+    border-radius:9px;
+    background:#f4f4f6;
+    color:#000;
+    font-size:22px;
+    font-weight:900;
+    box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+
+.amount-btn.selected{
+    border:3px solid #1f4fb0;
+    background:#fff!important;
+    color:#000!important;
+}
+
+.custom-input{display:none}
+
+.right{padding-top:250px;text-align:center}
+
+.submit{
+    border:0;
+    background:#1f4fb0;
+    color:#fff;
+    border-radius:8px;
+    padding:16px 50px;
+    font-size:32px;
+    font-weight:900;
+    margin-top:0;
+    box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+
+.safe{font-size:28px;color:#667386;max-width:620px;margin:35px auto 0}
+
+.footer{background:#dfe2e8;color:#667386;text-align:center;padding:45px 20px 24px}
+.foot-links{display:flex;justify-content:center;gap:70px;flex-wrap:wrap;margin-bottom:24px}
+.foot-links a{transition:.3s}
+.foot-links a:hover{color:#1f58c7}
+.social{display:flex;justify-content:center;gap:18px;margin-bottom:22px}
+.social a{width:32px;height:32px;border:1px solid #667386;border-radius:50%;display:grid;place-items:center;font-weight:900;transition:.3s}
+.social a:hover{background:#cfe9ff;color:#1f58c7;border-color:#1f58c7;transform:translateY(-4px)}
+
+h1,h2,p,label{transition:color .3s}
+h1:hover,h2:hover,p:hover,label:hover{color:#1f58c7}
+
+.msg{position:fixed;top:105px;left:50%;transform:translateX(-50%);background:#1f4fb0;color:#fff;padding:12px 22px;border-radius:8px;z-index:1000;font-weight:800}
+
+.animate-item{opacity:0;transform:translateX(-55px);transition:opacity .8s ease,transform .8s ease}
+.animate-item:nth-child(even){transform:translateX(55px)}
+.animate-item.show{opacity:1;transform:translateX(0)}
+
+@media(max-width:900px){
+    .navbar{padding:14px 18px;flex-wrap:wrap}
+    .brand{width:100%;font-size:18px}
+    .nav{gap:16px;flex-wrap:wrap}
+    .nav a{font-size:18px}
+    .donate-now{font-size:18px;padding:9px 16px;box-shadow:0 0 0 5px #dbeaff}
+    .donate-wrap{padding:38px 18px}
+    .title{text-align:left;font-size:32px}
+    .intro{text-align:left;font-size:18px;margin-bottom:30px}
+    .grid{grid-template-columns:1fr;gap:35px}
+    .input,.select,.custom-input{width:100%;margin-left:0}
+    .section-title,.amount-title{margin-left:0}
+    .amounts{margin-left:0;grid-template-columns:1fr 1fr}
+    .amount-btn{width:100%}
+    .right{padding-top:0}
+    .submit{width:100%;font-size:22px}
+    .safe{font-size:18px}
+    .foot-links{gap:18px}
+}
+</style>
+</head>
+
+<body>
+
+{% if messages %}
+{% for message in messages %}
+<div class="msg">{{ message }}</div>
+{% endfor %}
+{% endif %}
+
+{% if form.errors %}
+<div class="msg">Please fill all fields correctly.</div>
+{% endif %}
+
+<nav class="navbar animate-item">
+    <a class="brand" href="{% url 'home' %}">
+        <img class="brand-logo" src="{% static 'images/logo.png' %}" alt="HopeHands logo"><span>HopeHands Foundation</span>
+    </a>
+
+    <div class="nav">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'causes' %}">Causes</a>
+        <a class="active" href="{% url 'donate' %}">Donate</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </div>
+
+    <a class="donate-now" href="{% url 'donate' %}">Donate Now</a>
+</nav>
+
+<main class="donate-wrap">
+    <h1 class="title animate-item">Make a Difference Today</h1>
+
+    <p class="intro animate-item">
+        Your generous donation will help us continue our mission to support communities in need.
+        Choose an amount below or enter a custom amount to make a secure donation.
+    </p>
+
+    <form method="post" id="donateForm" novalidate>
+        {% csrf_token %}
+
+        <div class="grid">
+            <div class="left animate-item">
+                <h2 class="section-title">Donor Information</h2>
+
+                <input class="input" name="name" placeholder="Name" required minlength="2" value="{{ form.name.value|default:'' }}">
+                <input class="input" type="email" name="email" placeholder="Email" required value="{{ form.email.value|default:'' }}">
+                <input class="input" name="address" placeholder="Address" required value="{{ form.address.value|default:'' }}">
+
+                <h2 class="amount-title">Select Donation Amount</h2>
+
+                <input type="hidden" id="amount" name="amount" value="{{ form.amount.value|default:'500' }}">
+
+                <div class="amounts">
+                    <button type="button" class="amount-btn selected" data-amount="500">₹500</button>
+                    <button type="button" class="amount-btn" data-amount="1000">₹1000</button>
+                    <button type="button" class="amount-btn" data-amount="2000">₹2000</button>
+                    <button type="button" class="amount-btn" data-amount="custom">Custom</button>
+                </div>
+
+                <input id="customAmount" class="custom-input" type="number" name="custom_amount" min="1" placeholder="Custom Amount" value="{{ form.custom_amount.value|default:'' }}">
+
+                <select class="select" name="cause" required>
+                    <option value="">Select a Cause</option>
+                    <option value="Healthcare For Children" {% if form.cause.value == 'Healthcare For Children' %}selected{% endif %}>Healthcare For Children</option>
+                    <option value="Education For All" {% if form.cause.value == 'Education For All' %}selected{% endif %}>Education For All</option>
+                    <option value="Poverty Relief" {% if form.cause.value == 'Poverty Relief' %}selected{% endif %}>Poverty Relief</option>
+                    <option value="Environmental Sustainability" {% if form.cause.value == 'Environmental Sustainability' %}selected{% endif %}>Environmental Sustainability</option>
+                </select>
+            </div>
+
+            <div class="right animate-item">
+                <button class="submit" type="submit">Donate Securely</button>
+                <p class="safe">Your donation is safe with us. We use secure payment processing.</p>
+            </div>
+        </div>
+    </form>
+</main>
+
+<footer class="footer animate-item">
+    <div class="foot-links">
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+
+    <div class="social">
+        <a href="https://facebook.com" target="_blank">f</a>
+        <a href="https://twitter.com" target="_blank">𝕏</a>
+        <a href="https://instagram.com" target="_blank">◎</a>
+        <a href="https://linkedin.com" target="_blank">in</a>
+    </div>
+
+    <div>© 2024 HopeHands Foundation. All rights reserved.</div>
+</footer>
+
+<script>
+const amount=document.getElementById('amount'), custom=document.getElementById('customAmount');
+
+function syncAmount(v){
+    document.querySelectorAll('.amount-btn').forEach(x=>x.classList.toggle('selected',x.dataset.amount===v));
+    amount.value=v;
+    custom.style.display=v==='custom'?'block':'none';
+    custom.required=v==='custom';
+}
+
+document.querySelectorAll('.amount-btn').forEach(b=>b.addEventListener('click',()=>syncAmount(b.dataset.amount)));
+syncAmount(amount.value||'500');
+
+document.getElementById('donateForm').addEventListener('submit',e=>{
+    const f=e.currentTarget;
+    if(!f.checkValidity()){
+        e.preventDefault();
+        f.reportValidity();
+    }
+});
+
+function showAnimations(){
+    document.querySelectorAll('.animate-item').forEach((el,i)=>{
+        const r=el.getBoundingClientRect();
+        if(r.top<innerHeight-60){
+            setTimeout(()=>el.classList.add('show'),Math.min(i*35,260));
+        }
+    });
+}
+
+addEventListener('scroll',showAnimations,{passive:true});
+addEventListener('load',showAnimations);
+showAnimations();
+</script>
+
+</body>
+</html>

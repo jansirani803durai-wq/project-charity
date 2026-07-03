@@ -1,0 +1,1436 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HopeHands Foundation</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:#111;background:#fff;line-height:1.6;overflow-x:hidden}a{text-decoration:none;color:inherit}.navbar{height:92px;display:flex;align-items:center;gap:34px;padding:0 54px;background:#fff;border-bottom:1px solid #e8e8e8;box-shadow:0 2px 7px #0001;position:sticky;top:0;z-index:999}.brand{font-size:22px;font-weight:900;margin-right:auto;display:flex;gap:14px;align-items:center}.brand-logo{width:14px;height:14px;object-fit:contain;display:inline-block;flex:0 0 14px}.nav{display:flex;gap:42px;align-items:center}.nav a{font-size:31px;font-weight:500;position:relative;transition:.35s ease}.nav a:hover,.nav a.active{color:#1f58c7}.nav a:after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:3px;background:#1f58c7;transition:.35s ease}.nav a:hover:after,.nav a.active:after{width:100%}.donate-now,.btn,button.btn{border:0;background:#1f4fb0;color:#fff;border-radius:8px;padding:12px 28px;font-size:26px;font-weight:900;box-shadow:0 0 0 8px #dbeaff;transition:.35s ease;cursor:pointer}.donate-now:hover,.btn:hover,button.btn:hover{background:#73b7ff;color:#063b86;transform:translateY(-4px);box-shadow:0 12px 26px #73b7ff70}.btn.light{background:#eef6ff;color:#1f58c7;box-shadow:none}.btn.light:hover{background:#cfe9ff;color:#084a9b}.section{padding:58px 6%;text-align:center}.section h1{font-size:42px;line-height:1.2;margin:0 0 28px;font-weight:900}.section h2{font-size:30px;margin:20px 0 16px}.section p{font-size:25px;max-width:1540px;margin:0 auto 28px}.hero{min-height:560px;display:grid;place-items:center;text-align:center;background:linear-gradient(#0007,#0007),url('{% static "images/home_hero.png" %}') center/cover no-repeat;color:#fff}.hero h1{font-size:56px;margin:0 0 14px}.hero p{font-size:26px;margin:0 auto 28px;max-width:820px}.actions{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}.image-wide{width:100%;max-width:1600px;height:auto;border-radius:8px;display:block;margin:35px auto;transition:.45s ease;box-shadow:0 4px 14px #0002}.image-wide:hover{transform:scale(1.015);filter:saturate(1.08)}.grid{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:34px;max-width:1300px;margin:30px auto}.grid.three{grid-template-columns:repeat(3,1fr)}.grid.four{grid-template-columns:repeat(4,1fr)}.card{background:#fff;border-radius:12px;padding:28px;border:1px solid #e7e7e7;box-shadow:0 5px 18px #00000012;transition:.4s ease;text-align:left}.card:hover{transform:translateY(-10px);box-shadow:0 18px 36px #1f58c733}.card:hover h3,.card:hover p,.card:hover b{color:#1f58c7}.card h3{font-size:27px;margin:0 0 12px;transition:.3s ease}.card p{font-size:20px;text-align:left;margin:0 0 20px;transition:.3s ease}.card img{width:100%;height:330px;object-fit:cover;border-radius:8px;margin-bottom:15px;transition:.4s ease}.card:hover img{transform:scale(1.03)}.impact b{font-size:42px;display:block}.contact-card{text-align:center;font-size:26px;font-weight:900;color:#1f58c7}.footer{background:#dfe2e8;color:#667386;text-align:center;padding:45px 20px 24px}.foot-links{display:flex;justify-content:center;gap:70px;flex-wrap:wrap;margin-bottom:24px}.foot-links a{font-size:17px;transition:.3s}.foot-links a:hover{color:#1f58c7}.social{display:flex;justify-content:center;gap:18px;margin-bottom:22px}.social a{width:32px;height:32px;border:1px solid #667386;border-radius:50%;display:grid;place-items:center;font-weight:900;transition:.3s}.social a:hover{background:#cfe9ff;color:#1f58c7;border-color:#1f58c7;transform:translateY(-4px)}.msg{position:fixed;top:105px;left:50%;transform:translateX(-50%);background:#1f4fb0;color:#fff;padding:12px 22px;border-radius:8px;z-index:1000;font-weight:800}.vol-form{max-width:900px;margin:25px auto;text-align:left}.vol-form input,.vol-form select{width:100%;height:55px;margin:10px 0;border:1px solid #d5d9e1;border-radius:8px;background:#f3f4f6;padding:0 16px;font-size:17px;transition:.3s}.vol-form input:focus,.vol-form select:focus{outline:3px solid #cfe9ff;border-color:#1f58c7;background:#fff}.animate-item{opacity:0;transform:translateX(-55px);transition:opacity .8s ease,transform .8s ease}.animate-item:nth-child(even){transform:translateX(55px)}.animate-item.show{opacity:1;transform:translateX(0)}h2,h3,p,.brand,.nav a,.foot-links a{
+    transition:color .3s ease;
+}
+.grid.four{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-top:40px;
+}
+
+.grid.four .card{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.12);
+    transition:.35s;
+    padding:0;
+}
+
+.grid.four .card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+    border-radius:0;
+    margin:0;
+}
+
+.grid.four .card h3{
+    font-size:20px;
+    margin:18px;
+}
+
+.grid.four .card p{
+    margin:0 18px 18px;
+    color:#666;
+    font-size:17px;
+    line-height:1.7;
+}
+
+.grid.four .card:hover{
+    transform:translateY(-8px);
+}
+h2:hover,
+h3:hover,
+p:hover{
+    color:#1f58c7;
+}.hero p{
+    color:#fff;
+    transition:none !important;
+}
+
+.hero p:hover{
+    color:#fff !important;
+}@media(max-width:900px){.navbar{height:auto;padding:14px 18px;flex-wrap:wrap}.brand{width:100%;font-size:18px}.nav{gap:16px;flex-wrap:wrap}.nav a{font-size:18px}.donate-now{font-size:18px;padding:9px 16px}.section h1{font-size:32px}.section p{font-size:18px}.hero h1{font-size:38px}.hero p{font-size:18px}.grid,.grid.three,.grid.four{grid-template-columns:1fr}.btn{font-size:18px}} 
+.trust-grid{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    margin:35px auto 70px;
+    flex-wrap:wrap;
+    width:100%;
+}
+
+.trust-box{
+    width:340px;
+    height:64px;
+    border-radius:10px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    padding:0 22px;
+    font-size:18px;
+    font-weight:800;
+    box-shadow:0 4px 9px rgba(0,0,0,.18);
+    transition:.35s ease;
+}
+
+.trust-box .icon{
+    font-size:24px;
+    margin-right:14px;
+}
+
+.trust-box.green{
+    border:2px solid #4caf64;
+    color:#4caf64;
+}
+
+.trust-box.blue{
+    border:2px solid #2196f3;
+    color:#2196f3;
+}
+
+.trust-box.red{
+    border:2px solid #f5223d;
+    color:#f5223d;
+}
+
+.trust-box:hover{
+    transform:translateY(-5px);
+}
+
+.trust-box.green:hover{
+    background:#4caf64;
+    color:#fff;
+}
+
+.trust-box.blue:hover{
+    background:#2196f3;
+    color:#fff;
+}
+
+.trust-box.red:hover{
+    background:#f5223d;
+    color:#fff;
+}
+
+@media(max-width:900px){
+    .trust-grid{
+        justify-content:center;
+    }
+    .trust-box{
+        width:100%;
+    }
+}
+.thanks-page{
+    padding:0 6% 45px;
+    text-align:center;
+}
+
+.thanks-hero{
+    width:100%;
+    max-width:1600px;
+    height:420px;
+    object-fit:cover;
+    border-radius:8px;
+    display:block;
+    margin:35px auto 45px;
+    box-shadow:0 4px 14px #0002;
+}
+
+.thanks-page h1{
+    font-size:42px;
+    margin:0 0 18px;
+    font-weight:900;
+}
+
+.thanks-page h2{
+    font-size:32px;
+    margin:35px 0 10px;
+    font-weight:900;
+}
+
+.thanks-page p{
+    font-size:25px;
+}
+
+.impact-text{
+    text-align:left;
+    max-width:100%;
+}
+
+.impact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:34px;
+    margin:65px 20px 60px;
+}
+
+.impact-item{
+    text-align:left;
+}
+
+.impact-item img{
+    width:100%;
+    height:330px;
+    object-fit:cover;
+    border-radius:10px;
+    box-shadow:0 4px 10px #0003;
+}
+
+.impact-item h3{
+    font-size:22px;
+    margin:14px 0 4px;
+}
+
+.impact-item p{
+    font-size:18px;
+    color:#279347;
+    margin:0;
+}
+
+.left-title{
+    text-align:left;
+}
+
+.thanks-actions{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin:20px 0;
+}
+
+.green-btn,.share-btn,.volunteer-small{
+    border-radius:10px;
+    padding:13px 55px;
+    font-size:18px;
+    font-weight:900;
+    box-shadow:0 4px 9px #0002;
+    transition:.35s;
+}
+
+.green-btn{
+    background:#459b58;
+    color:#fff;
+}
+
+.share-btn,.volunteer-small{
+    background:#eaf5ec;
+    color:#111;
+}
+
+.green-btn:hover,.share-btn:hover,.volunteer-small:hover{
+    transform:translateY(-5px);
+    background:#73b7ff;
+    color:#063b86;
+}
+
+.support-text{
+    max-width:1400px;
+    margin:20px auto;
+}
+
+.stay-title{
+    text-align:left;
+}
+
+.email-box{
+    height:70px;
+    background:#f7fcf8;
+    box-shadow:0 4px 8px #0002;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    font-size:25px;
+    margin:10px 20px 35px;
+}
+
+.check-box{
+    width:22px;
+    height:22px;
+    border:2px solid #bfe6c8;
+    border-radius:5px;
+}
+
+.volunteer-small{
+    display:inline-block;
+    padding:13px 35px;
+    margin:0 auto 25px;
+}
+
+.thanks-note{
+    color:#279347;
+    font-size:18px!important;
+}
+
+@media(max-width:900px){
+    .impact-grid{
+        grid-template-columns:1fr;
+        margin:35px 0;
+    }
+
+    .thanks-actions{
+        flex-direction:column;
+    }
+
+    .thanks-hero{
+        height:260px;
+    }
+}
+
+.email-box{
+    cursor:pointer;
+}
+
+.email-check{
+    width:22px;
+    height:22px;
+    accent-color:#459b58;
+    cursor:pointer;
+}
+.cause-content{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    flex:1;
+    padding:20px 30px;
+    text-align:left;
+}
+.cause-content .btn{
+    width:420px;          /* increase width */
+    height:60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    white-space:nowrap;   /* don't wrap text */
+    font-size:28px;
+    font-weight:700;
+    margin-top:25px;
+    margin-left:auto;     /* right side */
+    text-align:center;
+}
+.cause-card{
+    display:grid;
+    grid-template-columns:520px 1fr;
+    gap:40px;
+    align-items:center;
+    margin:40px 0;
+    padding:18px;
+    border-radius:14px;
+    background:#fff;
+    box-shadow:0 5px 18px rgba(0,0,0,.15);
+}
+.cause-img{
+    width:520px;
+    height:380px;
+    object-fit:cover;
+    border-radius:12px;
+}
+@media(max-width:900px){
+    .cause-card{
+        grid-template-columns:1fr;
+    }
+
+    .cause-image img{
+        height:260px;
+    }
+}
+.hero{
+    background:
+    linear-gradient(#0007,#0007),
+    url('{% static "images/health.png" %}') center/cover no-repeat;
+}
+.hero h1,
+.hero p{
+    color:#fff;
+    transition:none!important;
+}
+
+.hero h1:hover,
+.hero p:hover{
+    color:#fff!important;
+}
+
+.grid.four{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(320px,1fr));
+    gap:30px;
+    max-width:1500px;
+    margin:40px auto;
+}
+
+.grid.four .card{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.12);
+    transition:.35s;
+    padding:0;
+}
+
+.grid.four .card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+    border-radius:0;
+    margin:0;
+}
+
+.grid.four .card h3{
+    font-size:20px;
+    margin:18px;
+}
+
+.grid.four .card p{
+    margin:0 18px 18px;
+    color:#666;
+    font-size:17px;
+    line-height:1.7;
+}
+
+.grid.four .card:hover{
+    transform:translateY(-8px);
+}
+.testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:90px;
+    margin-top:65px;
+}
+
+.testimonial-card{
+    background:#fff;
+    border:1px solid #d0d0d0;
+    border-radius:12px;
+    padding:28px;
+    text-align:left;
+    box-shadow:0 5px 12px rgba(0,0,0,.18);
+}
+
+.person{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.person img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.person h3{
+    margin:0;
+    font-size:20px;
+}
+
+.person span{
+    color:#667386;
+    font-size:16px;
+}
+
+.stars{
+    font-size:22px;
+    margin:18px 0;
+}
+
+.testimonial-card p{
+    font-size:20px;
+    line-height:1.5;
+    margin:0 0 18px;
+}
+
+.reaction{
+    display:flex;
+    gap:28px;
+}
+
+.reaction button{
+    border:0;
+    background:none;
+    font-size:18px;
+    color:#667386;
+    cursor:pointer;
+}
+
+.reaction button.active{
+    color:#1f4fb0;
+    font-weight:900;
+}
+
+@media(max-width:900px){
+    .testimonial-grid{
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+}
+.vol-hero{
+    min-height:760px;
+    display:grid;
+    place-items:center;
+    text-align:center;
+    background:linear-gradient(#0007,#0007),url('{% static "images/banner.png" %}') center/cover no-repeat;
+    color:#fff;
+}
+
+.vol-hero h1{
+    font-size:58px;
+    font-weight:900;
+    margin:0 0 18px;
+    color:#fff!important;
+}
+
+.vol-hero p{
+    font-size:22px;
+    color:#fff!important;
+    margin-bottom:80px;
+}
+
+.vol-page{
+    padding:55px 2%;
+}
+
+.vol-page h1,
+.vol-page h2{
+    font-size:32px;
+    font-weight:900;
+    text-align:left;
+}
+
+.vol-page p{
+    font-size:24px;
+    color:#667386;
+    text-align:left;
+}
+
+.vol-wide{
+    width:100%;
+    max-width:1400px;
+    height:450px;          /* adjust 400-500px */
+    object-fit:cover;
+    object-position:center;
+    display:block;
+    margin:35px auto;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.help-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:14px;
+    margin:30px 0 22px;
+}
+
+.help-box{
+    height:105px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:0 22px;
+    border-radius:8px;
+    background:#fff;
+    font-size:30px;
+    font-weight:900;
+    box-shadow:0 4px 8px #0002;
+}
+
+.help-box span{
+    font-size:20px;
+    line-height:1.15;
+}
+
+.help-box.blue{border:2px solid #244aa5;color:#244aa5}
+.help-box.green{border:2px solid #4aa564;color:#4aa564}
+.help-box.orange{border:2px solid #ff9800;color:#ff9800}
+.help-box.purple{border:2px solid #d528ff;color:#d528ff}
+.help-box.sky{border:2px solid #168fff;color:#168fff}
+
+.vol-form{
+    max-width:1320px;
+    margin:25px 0;
+    text-align:left;
+}
+
+.vol-form input,
+.vol-form select{
+    width:100%;
+    height:66px;
+    margin:0 0 28px;
+    border:0;
+    border-radius:8px;
+    background:#f1f2f5;
+    box-shadow:0 4px 8px #0002;
+    padding:0 22px;
+    font-size:20px;
+    color:#667386;
+}
+
+.vol-form .btn{
+    display:block;
+    margin:65px auto 40px;
+    font-size:30px;
+}
+
+.privacy-text{
+    text-align:center!important;
+    font-size:26px!important;
+}
+
+@media(max-width:1024px){
+    .vol-hero{min-height:560px}
+    .help-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+    .vol-hero{min-height:420px}
+    .vol-hero h1{font-size:32px}
+    .vol-hero p{font-size:17px;margin-bottom:35px}
+    .vol-page{padding:35px 15px}
+    .vol-wide{height:240px}
+    .help-grid{grid-template-columns:1fr}
+    .vol-page h1,.vol-page h2{font-size:25px}
+    .vol-page p{font-size:17px}
+    .vol-form .btn{font-size:20px}
+}
+@media(max-width:1024px){
+    .navbar{
+        height:auto;
+        padding:14px 22px;
+        flex-wrap:wrap;
+        gap:16px;
+    }
+
+    .brand{
+        width:100%;
+        font-size:20px;
+    }
+
+    .nav{
+        gap:22px;
+        flex-wrap:wrap;
+    }
+
+    .nav a{
+        font-size:22px;
+    }
+
+    .donate-now,.btn{
+        font-size:20px;
+        padding:10px 20px;
+    }
+
+    .hero{
+        min-height:430px;
+        background-position:center;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p{
+        font-size:20px;
+        padding:0 18px;
+    }
+
+    .section{
+        padding:40px 4%;
+    }
+
+    .grid.four{
+        grid-template-columns:repeat(2,1fr);
+        gap:22px;
+    }
+
+    .grid.three{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .cause-card{
+        grid-template-columns:1fr;
+    }
+
+    .cause-img{
+        width:100%;
+        height:300px;
+    }
+
+    .cause-content .btn{
+        width:100%;
+        margin-left:0;
+        font-size:22px;
+    }
+
+    .testimonial-grid{
+        grid-template-columns:1fr;
+        gap:28px;
+    }
+}
+
+@media(max-width:600px){
+    .navbar{
+        padding:12px 15px;
+    }
+
+    .brand{
+        font-size:17px;
+    }
+
+    .nav{
+        width:100%;
+        justify-content:center;
+        gap:14px;
+    }
+
+    .nav a{
+        font-size:17px;
+    }
+
+    .donate-now{
+        margin:auto;
+        font-size:17px;
+        padding:8px 15px;
+        box-shadow:0 0 0 5px #dbeaff;
+    }
+
+    .hero{
+        min-height:360px;
+    }
+
+    .hero h1{
+        font-size:28px;
+        padding:0 12px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .actions{
+        gap:12px;
+    }
+
+    .btn{
+        font-size:16px;
+        padding:9px 15px;
+        box-shadow:0 0 0 5px #dbeaff;
+    }
+
+    .section h2{
+        font-size:24px;
+    }
+
+    .section p{
+        font-size:16px;
+    }
+
+    .grid,
+    .grid.three,
+    .grid.four{
+        grid-template-columns:1fr;
+        gap:20px;
+    }
+
+    .grid.four .card img{
+        height:210px;
+    }
+
+    .impact b{
+        font-size:32px;
+    }
+
+    .testimonial-card{
+        padding:22px;
+    }
+
+    .testimonial-card p{
+        font-size:16px;
+    }
+
+    .foot-links{
+        gap:18px;
+    }
+}
+/* ===========================
+   TABLET
+=========================== */
+@media (max-width:1024px){
+
+    .cause-card{
+        grid-template-columns:1fr;
+        gap:20px;
+        padding:20px;
+    }
+
+    .cause-img,
+    .cause-image img{
+        width:100%;
+        height:300px;
+        object-fit:cover;
+    }
+
+    .cause-content{
+        padding:0;
+        text-align:center;
+    }
+
+    .cause-content h2{
+        font-size:30px;
+    }
+
+    .cause-content p{
+        font-size:20px;
+    }
+
+    .cause-content .btn{
+        width:100%;
+        max-width:450px;
+        margin:25px auto 0;
+        font-size:20px;
+        height:55px;
+    }
+
+    .trust-grid{
+        flex-wrap:wrap;
+        gap:20px;
+    }
+
+    .trust-box{
+        width:48%;
+    }
+
+    .contact-card{
+        font-size:20px;
+    }
+
+    .image-wide{
+        height:auto;
+    }
+
+}
+
+
+/* ===========================
+   MOBILE
+=========================== */
+@media (max-width:768px){
+
+    .section{
+        padding:35px 18px;
+    }
+
+    .section h1{
+        font-size:32px;
+    }
+
+    .section h2{
+        font-size:26px;
+    }
+
+    .section p{
+        font-size:17px;
+        text-align:center;
+    }
+
+    /* Causes */
+
+    .cause-card{
+        grid-template-columns:1fr;
+        padding:15px;
+        gap:18px;
+        margin:25px 0;
+    }
+
+    .cause-img,
+    .cause-image img{
+        width:100%;
+        height:220px;
+        object-fit:cover;
+        border-radius:10px;
+    }
+
+    .cause-content{
+        padding:0;
+        text-align:center;
+    }
+
+    .cause-content h2{
+        font-size:24px;
+    }
+
+    .cause-content p{
+        font-size:16px;
+    }
+
+    .cause-content .btn{
+        width:100%;
+        margin:20px auto 0;
+        font-size:17px;
+        height:50px;
+        white-space:nowrap;
+    }
+
+    /* Contact */
+
+    .grid.three{
+        grid-template-columns:1fr;
+        gap:20px;
+    }
+
+    .contact-card{
+        font-size:18px;
+        padding:20px;
+    }
+
+    .image-wide{
+        width:100%;
+        height:auto;
+    }
+
+    .trust-grid{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .trust-box{
+        width:100%;
+        max-width:360px;
+        font-size:17px;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar animate-item">
+<a class="brand" href="{% url 'home' %}"><img class="brand-logo" src="{% static 'images/logo.png' %}" alt="HopeHands logo"><span>HopeHands Foundation</span></a>
+<div class="nav">
+<a class="{% if page == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+<a class="{% if page == 'about' %}active{% endif %}" href="{% url 'about' %}">About Us</a>
+<a class="{% if page == 'causes' %}active{% endif %}" href="{% url 'causes' %}">Causes</a>
+<a class="{% if page == 'donate' %}active{% endif %}" href="{% url 'donate' %}">Donate</a>
+<a class="{% if page == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a>
+</div>
+<a class="donate-now" href="{% url 'donate' %}">Donate Now</a>
+</nav>
+
+{% if page == 'home' %}
+
+<header class="hero animate-item">
+    <div>
+        <h1>Together, We Can Change Lives</h1>
+        <p>Your kindness today can bring hope, health, and happiness to someone in need.</p>
+
+        <div class="actions">
+            <a class="btn" href="{% url 'donate' %}">Donate Now</a>
+            <a class="btn light" href="{% url 'volunteer' %}">Become a Volunteer</a>
+        </div>
+    </div>
+</header>
+
+<section class="section animate-item">
+    <h2>Our Mission</h2>
+    <p>
+        At HopeHands Foundation, our mission is to empower communities and transform lives through compassionate action
+        and sustainable solutions. We are dedicated to providing essential resources, fostering education, and promoting
+        well-being for those facing adversity. Together, we strive to build a brighter future, one hand at a time.
+    </p>
+</section>
+
+<section class="section animate-item">
+    <h2>Our Causes</h2>
+
+    <div class="grid four">
+
+        <div class="card animate-item">
+            <img src="{% static 'images/one.png' %}">
+            <h3>Education for Children</h3>
+            <p>Providing quality education and resources to underprivileged children, ensuring they have the opportunity to succeed.</p>
+        </div>
+
+        <div class="card animate-item">
+            <img src="{% static 'images/two.png' %}">
+            <h3>Medical Support</h3>
+            <p>Offering medical assistance and healthcare support to those in need, ensuring access to essential medical services.</p>
+        </div>
+
+        <div class="card animate-item">
+            <img src="{% static 'images/three.png' %}">
+            <h3>Food & Shelter</h3>
+            <p>Providing food, shelter, and basic necessities to individuals and families facing hardship and homelessness.</p>
+        </div>
+
+        <div class="card animate-item">
+            <img src="{% static 'images/four.png' %}">
+            <h3>Disaster Relief</h3>
+            <p>Responding swiftly to natural disasters and providing immediate relief and long-term support to affected communities.</p>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <a class="btn" href="{% url 'donate' %}">Donate</a>
+        <a class="btn light" href="{% url 'causes' %}">Learn More</a>
+    </div>
+</section>
+
+<section class="section impact animate-item">
+    <h2>Impact Section</h2>
+
+    <div class="grid three">
+        <div class="card animate-item">
+            <p>Lives Helped</p>
+            <b>10,000+</b>
+        </div>
+
+        <div class="card animate-item">
+            <p>Volunteers</p>
+            <b>500+</b>
+        </div>
+
+        <div class="card animate-item">
+            <p>Projects Completed</p>
+            <b>120+</b>
+        </div>
+    </div>
+</section>
+
+<section class="section testimonials animate-item">
+    <h2>Stories / Testimonials</h2>
+
+    <div class="testimonial-grid">
+
+        <div class="testimonial-card animate-item">
+            <div class="person">
+                <img src="{% static 'images/sarah.png' %}">
+                <div>
+                    <h3>Sophia Carter</h3>
+                    <span>2023-08-15</span>
+                </div>
+            </div>
+
+            <div class="stars">★★★★★</div>
+
+            <p>"HopeHands Foundation has truly made a difference in my life. Their support helped me get back on my feet during a difficult time."</p>
+
+            <div class="reaction">
+    <button type="button" onclick="like(this)">
+        👍 <span>12</span>
+    </button>
+
+    <button type="button" onclick="dislike(this)">
+        👎 <span>2</span>
+    </button>
+</div>
+        </div>
+
+        <div class="testimonial-card animate-item">
+            <div class="person">
+                <img src="{% static 'images/emily.png' %}">
+                <div>
+                    <h3>Ethan Bennett</h3>
+                    <span>2023-07-22</span>
+                </div>
+            </div>
+
+            <div class="stars">★★★★★</div>
+
+            <p>"Volunteering with HopeHands has been an incredibly rewarding experience. Seeing the impact we make is truly inspiring."</p>
+
+            <div class="reaction">
+    <button type="button" onclick="like(this)">
+        👍 <span>12</span>
+    </button>
+
+    <button type="button" onclick="dislike(this)">
+        👎 <span>2</span>
+    </button>
+</div>
+        </div>
+
+        <div class="testimonial-card animate-item">
+            <div class="person">
+                <img src="{% static 'images/david.png' %}">
+                <div>
+                    <h3>Olivia Hayes</h3>
+                    <span>2023-06-10</span>
+                </div>
+            </div>
+
+            <div class="stars">★★★★★</div>
+
+            <p>"The dedication and compassion of HopeHands Foundation are unmatched. They are a beacon of hope for so many."</p>
+
+            <div class="reaction">
+    <button type="button" onclick="like(this)">
+        👍 <span>12</span>
+    </button>
+
+    <button type="button" onclick="dislike(this)">
+        👎 <span>2</span>
+    </button>
+</div>
+        </div>
+
+    </div>
+</section>
+{% elif page == 'causes' %}
+<section class="section animate-item">
+<h1>Our Causes</h1>
+<p>Explore the various initiatives and projects we are dedicated to supporting. Your contribution can make a significant difference in the lives of those in need.</p>
+<div class="cause-card animate-item">
+    <img src="{% static 'images/healthcare.png' %}" class="cause-img">
+
+    <div class="cause-content">
+        <h2>Healthcare for Children</h2>
+
+        <p>
+            Many children lack access to basic healthcare, leading to preventable
+            diseases and suffering. We aim to bridge this gap by providing
+            comprehensive medical support.
+        </p>
+
+        <p>
+            Your donation will help provide essential medical care, including
+            surgeries, treatments, and rehabilitation.
+        </p>
+
+        <a href="{% url 'donate_cause' 'healthcare-for-children' %}" class="btn">
+            Donate for this cause
+        </a>
+    </div>
+</div>
+
+<div class="cause-card animate-item">
+    <img src="{% static 'images/education_all.png' %}" class="cause-img">
+
+    <div class="cause-content">
+        <h2>Education for All</h2>
+
+        <p>
+            Education is a fundamental right, yet many children are deprived of
+            it due to poverty.
+        </p>
+
+        <p>
+            Your support will fund educational programs, school supplies,
+            mentorship opportunities and learning resources.
+        </p>
+
+        <a href="{% url 'donate_cause' 'education-for-all' %}" class="btn">
+            Donate for this cause
+        </a>
+    </div>
+</div>
+
+<div class="cause-card animate-item">
+    <img src="{% static 'images/poverty.png' %}" class="cause-img">
+
+    <div class="cause-content">
+        <h2>Poverty Relief</h2>
+
+        <p>
+            Poverty affects millions, leading to hunger, homelessness and lack
+            of basic necessities.
+        </p>
+
+        <p>
+            Your contribution will provide meals, clean water and safe shelter
+            for struggling families.
+        </p>
+
+        <a href="{% url 'donate_cause' 'poverty-relief' %}" class="btn">
+            Donate for this cause
+        </a>
+    </div>
+</div>
+
+<div class="cause-card animate-item">
+    <img src="{% static 'images/environment.png' %}" class="cause-img">
+
+    <div class="cause-content">
+        <h2>Environmental Sustainability</h2>
+
+        <p>
+            Protecting our planet is crucial for future generations.
+        </p>
+
+        <p>
+            Your donation will support environmental conservation,
+            sustainable practices and climate awareness.
+        </p>
+
+        <a href="{% url 'donate_cause' 'environmental-sustainability' %}" class="btn">
+            Donate for this cause
+        </a>
+    </div>
+</div>
+</section>
+{% elif page == 'about' %}
+
+<section class="section animate-item">
+
+<h1>About Us</h1>
+
+<h2>Our Story</h2>
+
+<p>
+HopeHands Foundation was established in 2010 by Sarah Johnson and David Lee,
+driven by a shared vision of creating a world where everyone has access to
+basic necessities, education and healthcare.
+</p>
+
+<img class="image-wide animate-item"
+     src="{% static 'images/about.png' %}">
+
+<h2>Vision & Mission</h2>
+
+<p>
+Our vision is to build a world where every individual has the opportunity to
+thrive. We empower communities through education, healthcare, food support,
+and sustainable development.
+</p>
+
+<h2>Our Values</h2>
+
+<div class="grid three">
+
+<div class="card animate-item">
+<h3>Compassion</h3>
+<p>We serve with kindness and empathy.</p>
+</div>
+
+<div class="card animate-item">
+<h3>Collaboration</h3>
+<p>We believe lasting change happens together.</p>
+</div>
+
+<div class="card animate-item">
+<h3>Integrity</h3>
+<p>We maintain honesty and transparency.</p>
+</div>
+
+</div>
+
+<h2>Our Team</h2>
+
+<div class="grid three">
+
+<div class="card animate-item">
+<img src="{% static 'images/sarah.png' %}">
+<h3>Sarah Johnson</h3>
+<p>Co-Founder & Executive Director</p>
+</div>
+
+<div class="card animate-item">
+<img src="{% static 'images/david.png' %}">
+<h3>David Lee</h3>
+<p>Co-Founder & Program Director</p>
+</div>
+
+<div class="card animate-item">
+<img src="{% static 'images/emily.png' %}">
+<h3>Emily Carter</h3>
+<p>Volunteer Coordinator</p>
+</div>
+
+</div>
+
+</section>
+{% elif page == 'contact' %}
+<section class="section animate-item">
+<h1>Get in Touch With Us</h1>
+<div class="grid three">
+<div class="card contact-card animate-item">✉ support@hopehands.org</div>
+<div class="card contact-card animate-item">☏ +91 98765 43210</div>
+<div class="card contact-card animate-item">⌖ Chennai, India</div>
+</div>
+<img class="image-wide animate-item" src="{% static 'images/contact.png' %}">
+<h2>Support & Trust</h2>
+<p>We believe in transparency, trust, and people-powered change. Every volunteer helps us move closer to a better future.</p>
+<div class="trust-grid animate-item">
+
+    <div class="trust-box green">
+        <span class="icon">🛡️</span>
+        <span>Trusted by Volunteers</span>
+    </div>
+
+    <div class="trust-box blue">
+        <span class="icon">👥</span>
+        <span>Community Support</span>
+    </div>
+
+    <div class="trust-box red">
+        <span class="icon">❤️</span>
+        <span>Making a Difference</span>
+    </div>
+
+</div>
+</section>
+
+{% elif page == 'volunteer' %}
+<header class="vol-hero animate-item">
+    <div>
+        <h1>Be the Change. Become a Volunteer.</h1>
+        <p>Your time, skills, and compassion can bring real change to lives that need support.</p>
+        <a class="btn" href="#volunteer-form">Join as a Volunteer</a>
+    </div>
+</header>
+
+<section class="vol-page animate-item">
+    <h1>Volunteer Program Introduction</h1>
+    <p>
+        At HopeHands Foundation, volunteers are the heart of everything we do.
+        Whether you have time, skills, or simply a kind heart, your contribution
+        can help us reach more lives and create lasting impact.
+    </p>
+
+    <img class="vol-wide" src="{% static 'images/volunteer_team.png' %}">
+
+    <h2>Ways You Can Help</h2>
+
+    <div class="help-grid">
+        <div class="help-box blue">🎓 <span>Education<br>Support</span></div>
+        <div class="help-box green">🩺 <span>Medical<br>Assistance</span></div>
+        <div class="help-box orange">🚚 <span>Food<br>Distribution</span></div>
+        <div class="help-box purple">🗓️ <span>Event<br>Coordination</span></div>
+        <div class="help-box sky">🌐 <span>Online / Remote<br>Volunteering</span></div>
+    </div>
+
+    <h2 id="volunteer-form">Join Our Volunteer Community</h2>
+
+    <form method="post" class="vol-form animate-item">
+        {% csrf_token %}
+        <input name="full_name" placeholder="Full  Name" required>
+        <input name="email" type="email" placeholder="Email  Address" required>
+        <input name="phone" placeholder="Phone  Number" maxlength="10" required>
+
+        <select name="interest" required>
+            <option value="">Area  of  Interest</option>
+            <option>Education Support</option>
+            <option>Medical Assistance</option>
+            <option>Food Distribution</option>
+            <option>Event Coordination</option>
+            <option>Online / Remote Volunteering</option>
+        </select>
+
+        <select name="availability" required>
+            <option value="">Availability</option>
+            <option>Weekdays</option>
+            <option>Weekends</option>
+            <option>Evening</option>
+            <option>Flexible</option>
+        </select>
+
+        <button class="btn" type="submit">Become a Volunteer</button>
+    </form>
+
+    <p class="privacy-text">We respect your time and privacy. Our team will contact you soon.</p>
+</section>
+{% elif page == 'thanks' %}
+<section class="thanks-page animate-item">
+<img class="thanks-hero animate-item" src="{% static 'images/thanks.png' %}">
+
+<h1>Thank You for Making a Difference ❤️</h1>
+<p>Your kindness has brought hope, care, and support to those who need it the most.</p>
+
+<h2>Your Impact</h2>
+<p class="impact-text">
+Your generous donation will directly support our mission to provide essential resources and opportunities to underserved communities.
+It will help us deliver critical services, empower individuals, and foster sustainable change.
+</p>
+
+<div class="impact-grid">
+<div class="impact-item animate-item">
+<img src="{% static 'images/impact_education.png' %}">
+<h3>Educated a child for a month</h3>
+<p>Your contribution ensures a child receives quality education for an entire month.</p>
+</div>
+
+<div class="impact-item animate-item">
+<img src="{% static 'images/impact_meals.png' %}">
+<h3>Provided meals for families</h3>
+<p>Your donation helps provide nutritious meals to families in need.</p>
+</div>
+
+<div class="impact-item animate-item">
+<img src="{% static 'images/impact_healthcare.png' %}">
+<h3>Supported basic healthcare</h3>
+<p>Your support aids in delivering essential healthcare services to those without access.</p>
+</div>
+</div>
+
+<h2 class="left-title">Your Support Can Go Even Further</h2>
+
+<div class="thanks-actions">
+<a class="green-btn" href="{% url 'donate' %}">Donate Again</a>
+<a class="share-btn" href="mailto:?subject=Support HopeHands Foundation&body=Please support HopeHands Foundation">Share This Cause</a>
+</div>
+
+<p class="support-text">
+Consider making a recurring donation to ensure continuous support for our programs.
+Share our cause with your friends and family to help us reach more people.
+</p>
+
+<h2 class="stay-title">Stay Connected</h2>
+
+<label class="email-box">
+    <span>Receive email updates</span>
+    <input type="checkbox" class="email-check">
+</label>
+
+<a class="volunteer-small" href="{% url 'volunteer' %}">Become a Volunteer</a>
+
+<p class="thanks-note">
+From all of us at HopeHands Foundation — thank you for believing in humanity.
+</p>
+</section>
+{% endif %}
+
+<footer class="footer animate-item">
+<div class="foot-links">
+<a href="{% url 'about' %}">About Us</a>
+<a href="{% url 'causes' %}">Our Programs</a>
+<a href="{% url 'volunteer' %}">Volunteer</a>
+<a href="{% url 'donate' %}">Donate</a>
+<a href="{% url 'contact' %}">Contact</a>
+</div>
+<div class="social"><a>f</a><a>𝕏</a><a>◎</a><a>in</a></div>
+<div>© 2024 HopeHands Foundation. All rights reserved.</div>
+</footer>
+
+<script>
+function showAnimations(){document.querySelectorAll('.animate-item').forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight-60){setTimeout(()=>el.classList.add('show'),Math.min(i*35,260));}})}
+addEventListener('scroll',showAnimations,{passive:true});addEventListener('load',showAnimations);showAnimations();
+document.querySelectorAll('img').forEach(img=>{img.onerror=()=>{img.style.display='none';};});
+function like(btn){
+    btn.classList.toggle('active');
+    let span = btn.querySelector('span');
+    let count = parseInt(span.innerText);
+    span.innerText = btn.classList.contains('active') ? count + 1 : count - 1;
+}
+
+function dislike(btn){
+    btn.classList.toggle('active');
+    let span = btn.querySelector('span');
+    let count = parseInt(span.innerText);
+    span.innerText = btn.classList.contains('active') ? count + 1 : count - 1;
+}
+</script>
+</body>
+</html>
